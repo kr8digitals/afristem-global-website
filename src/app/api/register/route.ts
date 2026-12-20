@@ -99,6 +99,9 @@ export async function POST(req: Request) {
   const content = await getContent();
   const programme = content.programmes.find((p) => p.slug === record.programme);
   const event = content.events.find((e) => e.slug === record.event);
+  if (programme?.status === "closed" || event?.registerHref.startsWith("/news/")) {
+    return NextResponse.json({ error: "Registration is not open for this selection. Please read the latest programme announcement for instructions." }, { status: 400 });
+  }
   const programmeName = programme?.name ?? record.programme;
   const eventTitle = event?.title ?? record.event ?? "";
   const what = programmeName || eventTitle;

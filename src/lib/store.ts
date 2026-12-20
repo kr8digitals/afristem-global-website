@@ -13,6 +13,7 @@ import "server-only";
 import crypto from "node:crypto";
 import { cache } from "react";
 import { DbError, DbNotConfiguredError, dbConfigured, isNextSignal, logDbError, rpc } from "@/lib/db";
+import { applyContentUpdates } from "@/lib/content-updates";
 import { seedContent } from "@/lib/seed";
 import type {
   AdminUser,
@@ -65,7 +66,7 @@ async function readContent(): Promise<ContentResult> {
     const fromDb = await rpc<Partial<SiteContent> | null>("app_get_content");
     // lists come straight from the database (an empty list is a deliberate choice);
     // a missing singleton row or key falls back to the shipped default
-    return { content: withDefaults(fallback, fromDb), source: "database" };
+    return { content: applyContentUpdates(withDefaults(fallback, fromDb)), source: "database" };
   } catch (error) {
     if (isNextSignal(error)) throw error;
     logDbError("app_get_content", error);

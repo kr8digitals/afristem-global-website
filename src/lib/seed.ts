@@ -33,16 +33,16 @@ import type {
 } from "@/lib/types";
 
 /** Fixed timestamp so the seed is reproducible (matches docs/database/data/seed-data.json). */
-export const SEED_TIMESTAMP = "2026-10-21T00:00:00.000Z";
+export const SEED_TIMESTAMP = "2026-12-20T00:00:00.000Z";
 
 export function defaultAnnouncement(): Announcement {
   return {
     enabled: true,
     tone: "info",
-    label: "5th Edition",
-    message: "STEM Kids Championship registration is open — ₦2,000 early-bird per candidate for schools entering 10 or more",
-    href: "/programmes/stem-kids-championship",
-    linkLabel: "Register your school",
+    label: "Results published",
+    message: "2026 STEM Kids Championship results for Nigerian candidates are published. Continental Final: February 12–13, 2027.",
+    href: "/news/2026-stem-kids-championship-results",
+    linkLabel: "Read the announcement",
     startsAt: "",
     endsAt: "",
   };
@@ -51,8 +51,8 @@ export function defaultAnnouncement(): Announcement {
 export function defaultHero(): HeroContent {
   return {
     badgeLabel: "New",
-    badgeText: "STEM Kids Championship Int'l Edition · Nov 14, 2026",
-    badgeHref: "/events",
+    badgeText: "2026 STEM Kids Championship · Results published",
+    badgeHref: "/news/2026-stem-kids-championship-results",
     headline: "Inspiring Africa's Next Generation of",
     rotatingWords: ["Engineers", "Technologists", "Scientists", "Innovators", "Problem Solvers"],
     subheading:
@@ -82,9 +82,9 @@ export function defaultSiteSettings(): SiteSettings {
     secondaryPhone: southEast.phone,
     address: southEast.address.filter(Boolean).join(" "),
     registrationNote:
-      "Registration takes about 3 minutes. You'll get an automatic confirmation by email, and our team will contact you with next steps.",
+      "Register your interest in available programmes. Continental Final registration, preparation and participation instructions will be announced later.",
     registrationOpens: "",
-    registrationCloses: "2026-11-14",
+    registrationCloses: "",
     footerNote: "AFRISTEM Global — advancing STEM education across Africa.",
     offices: [
       { id: "abakaliki", name: southEast.name, city: "Abakaliki", address: "Abakaliki, Ebonyi State, Nigeria", phone: "+234 813 825 8491", mapQuery: southEast.mapQuery },
@@ -144,7 +144,7 @@ function defaultProgrammeEdits(): ProgrammeEdit[] {
     poster: p.poster ?? "",
     registerHref: `/register?programme=${p.slug}`,
     featured: true,
-    status: "open" as const,
+    status: (["stem-kids-championship", "african-organic-chemistry-tournament"].includes(p.slug) ? "closed" : "open") as ProgrammeEdit["status"],
     pillarBlurb: p.pillarBlurb,
     description: [...p.description],
     objectives: [...p.objectives],

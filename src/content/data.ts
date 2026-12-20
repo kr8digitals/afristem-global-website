@@ -171,13 +171,26 @@ export type EventItem = {
   image: string;
   /** students and schools must pay before the registration is confirmed */
   requiresPayment?: boolean;
-  /** free-text fee shown to the registrant, e.g. "₦2,000 per candidate" */
+  /** free-text fee shown to the registrant, e.g. "Fee to be announced" */
   fee?: string;
   /** how to pay: bank, account number, account name */
   paymentInstructions?: string;
 };
 
 export const events: EventItem[] = [
+  {
+    slug: "2026-skc-continental-final-2027",
+    title: "2026 STEM Kids Championship – Continental Final Round",
+    start: "2027-02-12",
+    end: "2027-02-13",
+    displayDate: "Feb 12–13, 2027",
+    location: "Prime STEM Nigeria CBT portal",
+    mode: "Virtual",
+    description: "The Continental Final Round will use Prime STEM Nigeria’s newly built CBT portal with AI-powered proctoring and monitoring. Registration, preparation and participation instructions will be announced later.",
+    registerHref: "/news/2026-stem-kids-championship-results",
+    tag: "Competition",
+    image: "/images/posters/skc-trophy-team.jpg",
+  },
   {
     slug: "2026-award-distribution-tour",
     title: "2026 SKC / AOCT / ANSC Award Distribution Tour",
@@ -287,24 +300,26 @@ export type Post = {
 
 export const posts: Post[] = [
   {
-    slug: "stem-kids-championship-2026-registration-open",
-    title: "STEM Kids Championship 5th Edition: Registration Now Open",
-    excerpt:
-      "Registration for the 5th Edition of the STEM Kids Championship has officially commenced. Schools registering 10 candidates or more can take advantage of an Early Bird fee of ₦2,000 per candidate.",
+    slug: "2026-stem-kids-championship-results",
+    title: "2026 STEM Kids Championship – Results Publication",
+    excerpt: "Results for Nigerian candidates have been published. The Continental Final Round is scheduled for February 12 and 13, 2027, on Prime STEM Nigeria’s newly built CBT portal.",
     category: "Competitions",
-    date: "2026-10-01",
-    displayDate: "Oct 1, 2026",
-    readTime: "4 min read",
+    date: "2026-12-20",
+    displayDate: "Dec 20, 2026",
+    readTime: "2 min read",
     image: "/images/posters/skc-trophy-team.jpg",
     author: "Prime STEM Nigeria",
     body: [
-      "We are excited to announce the official commencement of registration for the 5th Edition of the STEM Kids Championship. This edition promises to be bigger, more competitive and more rewarding for participating schools, teachers and candidates.",
-      "The championship gives young learners across Africa a platform to demonstrate their knowledge, develop confidence and compete in a stimulating academic environment — while building a strong foundation in Science, Technology, Engineering and Mathematics.",
-      "EARLY BIRD REGISTRATION OFFER: Schools registering 10 candidates or more can take advantage of our special Early Bird registration fee of just ₦2,000 per candidate. This offer is available for only a few days, so schools are encouraged to register early and secure this special rate.",
-      "PAYMENT DETAILS — Account Name: Prime STEM Nigeria. Account Number: 1025357212. Bank: United Bank for Africa (UBA).",
-      "PREPARE TO COMPETE. PREPARE TO WIN. To help candidates prepare effectively, we have also released the STEM Kids Championship Master Preparatory Guide. The comprehensive guide contains general strategies for preparing for and winning academic competitions, recommended topics to study, four years of comprehensive past questions and answers (2022–2025), and useful guidance to help candidates understand the competition and prepare with confidence.",
-      "The STEM Kids Championship is more than a competition — it is an opportunity for young learners to challenge themselves, develop critical thinking skills, gain valuable experience and earn recognition among some of the brightest young STEM minds.",
-      "Inspiring Young Minds. Building Africa's STEM Future.",
+      "Dear Students, Parents, and Teachers,",
+      "We are excited to announce the publication of the results of the 2026 STEM Kids Championship for Nigerian candidates!",
+      "Candidates and schools whose results are missing are advised to contact the administrative team via WhatsApp only for assistance and necessary clarification.",
+      "CONTINENTAL FINAL ROUND",
+      "The Continental Final Round is scheduled to hold on February 12 and 13, 2027, on Prime STEM Nigeria’s newly built CBT portal.",
+      "The new portal features advanced Artificial Intelligence (AI) technology for comprehensive proctoring and monitoring, ensuring a secure, transparent, and credible examination process.",
+      "Full instructions on registration, preparation, and participation in the Continental Final Round will be announced later.",
+      "Congratulations to all successful candidates, participating schools, parents, and teachers!",
+      "Thank you for being part of the 2026 STEM Kids Championship.",
+      "Prime STEM Nigeria",
     ],
   },
 

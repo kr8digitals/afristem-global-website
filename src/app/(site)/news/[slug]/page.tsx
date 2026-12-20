@@ -8,6 +8,8 @@ import { ArrowLeft, ArrowRight, Clock, User } from "lucide-react";
 import { getContent, imageOr, newestFirst } from "@/lib/content";
 import { Pill, CTABand } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/motion";
+import { digits } from "@/lib/content";
+import { RESULTS_SLUG } from "@/lib/content-updates";
 import { ShareButtons } from "@/components/sections/share-buttons";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -20,9 +22,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { news } = await getContent();
+  const { news, site } = await getContent();
   const p = news.find((x) => x.slug === slug);
   if (!p) notFound();
+  const whatsapp = digits(site.whatsapp || site.primaryPhone);
   const more = newestFirst(news.filter((x) => x.slug !== p.slug)).slice(0, 3);
 
   return (
@@ -53,6 +56,13 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
         <div className="container-x grid gap-12 py-16 lg:grid-cols-12">
           <div className="prose-afristem lg:col-span-8">
+            {p.slug === RESULTS_SLUG && whatsapp && (
+              <div className="mb-8 rounded-2xl bg-navy-50 p-6">
+                <h2 className="font-display text-xl font-bold">Missing results?</h2>
+                <p className="mt-2">Candidates and schools should contact the administrative team via WhatsApp only.</p>
+                <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent("Hello Prime STEM Nigeria, I need assistance with missing 2026 STEM Kids Championship results.")}`} target="_blank" rel="noopener noreferrer" className="btn-navy mt-4">Contact administration on WhatsApp</a>
+              </div>
+            )}
             {p.body.map((para, i) => (
               <p key={i} className={i === 0 ? "text-xl leading-relaxed text-navy-900 first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:font-extrabold first-letter:leading-none first-letter:text-sun-500" : "text-lg leading-relaxed text-navy-800/80"}>
                 {para}

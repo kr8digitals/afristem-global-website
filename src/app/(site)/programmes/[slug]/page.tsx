@@ -73,7 +73,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
                     {p.status === "coming-soon" ? "Register Interest" : "Register Your School"} <ArrowRight className="size-4" />
                   </Link>
                 ) : (
-                  <Link href={askHref} className="btn-primary btn-lg">Registration closed — ask about the next edition <ArrowRight className="size-4" /></Link>
+                  <Link href={p.slug === "stem-kids-championship" ? "/news/2026-stem-kids-championship-results" : askHref} className="btn-primary btn-lg">{p.slug === "stem-kids-championship" ? "Results published — read the update" : "Registration closed — ask about the next edition"} <ArrowRight className="size-4" /></Link>
                 )}
                 <Link href={askHref} className="btn-ghost-light btn-lg">Ask a question</Link>
               </div>

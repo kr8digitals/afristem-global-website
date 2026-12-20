@@ -22,6 +22,13 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    return [{
+      source: "/news/stem-kids-championship-2026-registration-open",
+      destination: "/news/2026-stem-kids-championship-results",
+      permanent: true,
+    }];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
