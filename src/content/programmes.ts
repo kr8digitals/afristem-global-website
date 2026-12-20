@@ -111,8 +111,8 @@ export const programmes: Programme[] = [
     shortDescription: "Inspiring young learners through STEM competition and excellence.",
     description: [
       "The STEM Kids Championship — Pan-African Edition is a STEM competition designed to provide young learners across Africa with a platform to demonstrate their knowledge, develop confidence and compete in a stimulating academic environment.",
-      "Candidates compete in Mathematics, Basic Science and Computer Technology across two categories: Basic 3 – 6 and JSS 1 – 3. The 5th Edition is the International Edition, with the exam holding on November 14, 2026 across selected cities in Africa.",
-      "Schools registering 10 candidates or more can take advantage of an early-bird fee of ₦2,000 per candidate. The championship encourages children to develop a strong foundation in STEM while experiencing the excitement of competition and connecting with other young STEM enthusiasts.",
+      "Candidates compete in Mathematics, Basic Science and Computer Technology across two categories: Basic 3 – 6 and JSS 1 – 3. Results for Nigerian candidates in the 2026 championship have been published. Candidates and schools with missing results should contact the administrative team via WhatsApp only.",
+      "The Continental Final Round will take place on February 12 and 13, 2027, on Prime STEM Nigeria’s newly built CBT portal, featuring AI-powered proctoring and monitoring. Full registration, preparation and participation instructions will be announced later.",
     ],
     objectives: [
       "Encourage early interest in STEM.",
@@ -123,7 +123,7 @@ export const programmes: Programme[] = [
       "Identify and celebrate outstanding young learners.",
     ],
     eligibility: "Basic 3 – 6 and JSS 1 – 3 learners in primary and secondary schools across Africa.",
-    format: "Written assessment → Practical rounds → Awards",
+    format: "Continental Final: online CBT with AI proctoring",
     ageRange: "Ages 6 – 14",
     image: "/images/posters/2024-skc-winners.jpg",
     imageAlt: "STEM Kids Championship winners with their awards",
@@ -133,8 +133,8 @@ export const programmes: Programme[] = [
     highlights: [
       { label: "Subjects", value: "Maths · Basic Science · Computer Tech" },
       { label: "Categories", value: "Basic 3–6 and JSS 1–3" },
-      { label: "Exam date", value: "November 14, 2026" },
-      { label: "Early bird", value: "₦2,000 per candidate (10+ candidates)" },
+      { label: "Continental Final", value: "February 12–13, 2027" },
+      { label: "Instructions", value: "To be announced" },
     ],
   },
   {
@@ -170,7 +170,7 @@ export const programmes: Programme[] = [
       { label: "Edition", value: "2nd Edition" },
       { label: "Eligibility", value: "SSS 1 - 3" },
       { label: "Exam mode", value: "CBT" },
-      { label: "Exam date", value: "Nov 14 - 21, 2026" },
+      { label: "2026 exam (past)", value: "November 14–21, 2026; next dates to be announced" },
       { label: "Star prize", value: "₦500,000 cash + plaque" },
       { label: "Entry", value: "Through your school" },
     ],

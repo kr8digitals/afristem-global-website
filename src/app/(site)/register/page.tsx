@@ -34,7 +34,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
     requiresPayment: Boolean(p.requiresPayment),
     fee: p.fee ?? "",
   }));
-  const eventOptions: FormEvent[] = upcomingEvents(events).map((e) => ({
+  const eventOptions: FormEvent[] = upcomingEvents(events).filter((e) => !e.registerHref.startsWith("/news/")).map((e) => ({
     slug: e.slug,
     title: e.title,
     displayDate: e.displayDate,

@@ -62,7 +62,7 @@ export default async function EventsPage() {
                         {e.requiresPayment && e.fee && <div className="flex items-center gap-2 sm:col-span-3"><Receipt className="size-4 text-sun-500" /> Fee: {e.fee}</div>}
                       </dl>
                       <div className="mt-auto flex flex-wrap gap-3 pt-7">
-                        <Link href={e.registerHref} className="btn-navy">Register <ArrowRight className="size-4" /></Link>
+                        <Link href={e.registerHref} className="btn-navy">{e.registerHref.startsWith("/news/") ? "Read update" : "Register"} <ArrowRight className="size-4" /></Link>
                         <AddToCalendar e={e} />
                       </div>
                     </div>

@@ -276,7 +276,7 @@ export async function UpcomingEvents() {
                       {e.deadline && <div className="inline-flex items-center gap-1.5"><Clock className="size-3.5 text-sun-500" /> Deadline: {e.deadline}</div>}
                     </dl>
                     <div className="mt-auto pt-5">
-                      <Link href={e.registerHref} className="btn-navy btn-sm">Register <ArrowRight className="size-3.5" /></Link>
+                      <Link href={e.registerHref} className="btn-navy btn-sm">{e.registerHref.startsWith("/news/") ? "Read update" : "Register"} <ArrowRight className="size-3.5" /></Link>
                     </div>
                   </div>
                 </article>
